@@ -1,0 +1,48 @@
+
+import random
+
+# Fitness function
+def fitness(x):
+    return x ** 2
+
+# Parameters
+POP_SIZE = 10
+GENERATIONS = 20
+MUTATION_RATE = 0.1
+
+# Initial population
+population = [random.randint(0, 31) for _ in range(POP_SIZE)]
+
+for generation in range(GENERATIONS):
+
+    # Evaluate fitness
+    population.sort(key=fitness, reverse=True)
+
+    # Best individual
+    best = population[0]
+
+    # Selection
+    parents = population[:5]
+
+    # Crossover and Mutation
+    new_population = parents.copy()
+
+    while len(new_population) < POP_SIZE:
+        p1, p2 = random.sample(parents, 2)
+
+        # Crossover
+        child = (p1 & 16) | (p2 & 15)
+
+        # Mutation
+        if random.random() < MUTATION_RATE:
+            child = random.randint(0, 31)
+
+        new_population.append(child)
+
+    population = new_population
+
+# Final result
+best = max(population, key=fitness)
+
+print("Best Solution:", best)
+print("Maximum Fitness:", fitness(best))
