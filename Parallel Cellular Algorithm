@@ -1,0 +1,37 @@
+
+import random
+
+# Fitness function
+def fitness(x):
+    return x ** 2
+
+# Parameters
+cells = 10
+iterations = 50
+
+# Initialize cells randomly
+population = [random.uniform(-10, 10) for _ in range(cells)]
+
+for _ in range(iterations):
+
+    new_population = population.copy()
+
+    for i in range(cells):
+
+        # Find neighboring cells
+        left = population[(i - 1) % cells]
+        right = population[(i + 1) % cells]
+
+        # Select best neighbor
+        best = min([left, population[i], right], key=fitness)
+
+        # Update cell
+        new_population[i] = best + random.uniform(-0.5, 0.5)
+
+    population = new_population
+
+# Find best solution
+best = min(population, key=fitness)
+
+print("Best Solution:", best)
+print("Minimum Fitness:", fitness(best))
