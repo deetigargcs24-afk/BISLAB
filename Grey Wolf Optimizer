@@ -1,0 +1,52 @@
+
+import random
+
+# Fitness function
+def fitness(x):
+    return x ** 2
+
+# Parameters
+wolves = 10
+iterations = 50
+
+# Initialize wolf positions
+population = [random.uniform(-10, 10) for _ in range(wolves)]
+
+for t in range(iterations):
+
+    # Sort wolves based on fitness
+    population.sort(key=fitness)
+
+    alpha = population[0]
+    beta = population[1]
+    delta = population[2]
+
+    a = 2 - 2 * t / iterations
+
+    # Update wolf positions
+    for i in range(wolves):
+        r1, r2 = random.random(), random.random()
+        A1 = 2 * a * r1 - a
+        C1 = 2 * r2
+        D1 = abs(C1 * alpha - population[i])
+        X1 = alpha - A1 * D1
+
+        r1, r2 = random.random(), random.random()
+        A2 = 2 * a * r1 - a
+        C2 = 2 * r2
+        D2 = abs(C2 * beta - population[i])
+        X2 = beta - A2 * D2
+
+        r1, r2 = random.random(), random.random()
+        A3 = 2 * a * r1 - a
+        C3 = 2 * r2
+        D3 = abs(C3 * delta - population[i])
+        X3 = delta - A3 * D3
+
+        population[i] = (X1 + X2 + X3) / 3
+
+# Find best wolf
+best = min(population, key=fitness)
+
+print("Best Solution:", best)
+print("Minimum Fitness:", fitness(best))
