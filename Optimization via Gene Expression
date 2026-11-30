@@ -1,0 +1,54 @@
+
+import random
+
+# Fitness function
+def fitness(x):
+    return x ** 2
+
+# Parameters
+POP_SIZE = 10
+GENES = 5
+GENERATIONS = 20
+MUTATION_RATE = 0.1
+
+# Initialize population (5-bit binary genes)
+population = [
+    [random.randint(0, 1) for _ in range(GENES)]
+    for _ in range(POP_SIZE)
+]
+
+# Gene expression: Binary to decimal
+def express(gene):
+    return int("".join(map(str, gene)), 2)
+
+for _ in range(GENERATIONS):
+
+    # Selection
+    population.sort(key=lambda g: fitness(express(g)), reverse=True)
+    parents = population[:5]
+
+    new_population = parents.copy()
+
+    while len(new_population) < POP_SIZE:
+        p1, p2 = random.sample(parents, 2)
+
+        # Crossover
+        point = random.randint(1, GENES - 1)
+        child = p1[:point] + p2[point:]
+
+        # Mutation
+        for i in range(GENES):
+            if random.random() < MUTATION_RATE:
+                child[i] = 1 - child[i]
+
+        new_population.append(child)
+
+    population = new_population
+
+# Best solution
+best = max(population, key=lambda g: fitness(express(g)))
+x = express(best)
+
+print("Best Gene:", best)
+print("Best Solution:", x)
+print("Maximum Fitness:", fitness(x))
